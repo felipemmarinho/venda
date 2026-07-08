@@ -39,7 +39,7 @@
 
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="clientes.html">Clientes</a></li>
-                            <li><a class="dropdown-item" href="{% url 'usuarios' %}">Usuário</a></li>
+                            <li><a class="dropdown-item" href="{% url 'usuarios:usuario' %}">Usuário</a></li>
                             <li><a class="dropdown-item" href="Produtos.html">Produto</a></li>
                             <li><a class="dropdown-item" href="fabricante.html">Fabricante</a></li>
                         </ul>
@@ -105,9 +105,8 @@
                 Dashboard
             </h2>
 
-            <p class="text-muted">
-                Bem-vindo ao Sistema de Gestão de vendas pé confortável.
-            </p>
+            <p class="text-muted"> Bem-vindo ao Sistema de Gestão de vendas pé confortável.</p>
+            <p class="text-muted">Usuário : {{ usuario_nome }}</p>
         </div>
 
         <div class="row mt-4">
@@ -136,8 +135,8 @@
                 <div class="card card-dashboard shadow">
                     <div class="card-body text-center">
                         <i class="bi bi-calendar-check-fill icon-card text-warning"></i>
-                        <h3>180</h3>
-                        <p>Consultas Hoje</p>
+                        <h3>600</h3>
+                        <p>Vendas no mês</p>
                     </div>
                 </div>
             </div>
