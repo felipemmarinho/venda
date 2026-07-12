@@ -1,0 +1,170 @@
+{% extends 'base_template.html' %}
+
+{% block campos %} 
+    <div class="col-md-10">
+        <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
+        <div class="painel-cadastro" id="id_cadastro">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Cadastro de Produtos</h3>
+            <form method="post" action="#" enctype="multipart/form-data">
+                {% csrf_token %}    
+                <div class="row">
+                    <!-- Primeira coluna -->
+                    <!-- Nome -->
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Nome do produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input type="text" class="form-control" name="nome_produto">
+                        </div>
+                    </div>
+                    <!-- Preco de venda -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Preço de venda</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i></i></span>
+                            <input type="text" class="form-control" name="preco_venda">
+                        </div>
+                    </div>
+                    <!-- Preço de compra -->
+                     <div class="col-md-2 mb-3">
+                        <label class="form-label">Preço de Compra</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i></span>
+                            <input type="text" class="form-control" name="preco_compra">
+                        </div>
+                    </div>
+                    <!-- segunda coluna -->
+
+                     <!-- Cor do produto -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Cor</label>
+                        <select class="form-select" name="cor_produto">
+                            <option value="">Selecione</option>
+                            {% for fabricante in fabricantes %}
+                            {% endfor %}
+                            <option value="1">Azul</option>
+                            <option value="2">vermelho</option>
+                            <option value="3">verde</option>
+                            <option value="4">amarelo</option>
+                            <option value="5">branco</option>
+                            <option value="6">preto</option>
+                            <option value="7">marrom</option> 
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Data de Fabricação</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar-fill"></i></span>
+                            <input type="date" class="form-control" name="dt_fabricacao">
+                        </div>
+                    </div> 
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Fabricante</label>
+                        <select class="form-select" name="fabricante">
+                            <option value="">Selecione</option>
+                            <option value="1">Azul</option>
+                            <option value="2">vermelho</option>
+                            <option value="3">verde</option>
+                            <option value="4">amarelo</option>
+                            <option value="5">branco</option>
+                            <option value="6">preto</option>
+                            <option value="7">marrom</option> 
+                        </select>
+                    </div> 
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Imagem do Produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-image-fill"></i>
+                            </span>
+                            <input type="file" class="form-control" name="imagem_produto" id="imagem_produto" accept="image/*">
+                        </div>
+                    </div>
+                                                        
+                </div>              
+                <div class="row mt-4">
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btn-gravar"> 
+                            <i class="bi bi-floppy"></i> Gravar Dados
+                        </button>
+                    </div>
+                </div>
+            </form> 
+        </div>
+
+        <!-- PAINEL DE PROCURA / TABELA -->
+        <div id="id_procura" class="d-none">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Procurar Clientes cadastrados</h3> 
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="Digite um nome de cliente">
+                <button class="btn btn-primary" type="button"><i class="bi bi-search"></i></button> 
+                <button class="btn btn-secondary" type="button" id="id_retornar">
+                    <i class="bi bi-arrow-counterclockwise"></i> Retornar
+                </button> 
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>Preço de venda</th>
+                            <th>Preço de compra</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produto in produtos %}
+                            <tr>
+                                <td>{{ produto.id_produto }}</td>
+                                <td>{{ produto.nome_produto }}</td>                                
+                                <td>{{ produtos.preco_venda }}</td>
+                                <td>{{ Produto.preco_compra }}</td>
+                                <td class="text-center">                                                                        
+                                    <a href="#" class="btn btn-primary btn-sm" title="Editar">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <button class="btn btn-danger btn-sm" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalExcluirCliente"
+                                            data-nome="{{cliente.nome}}" 
+                                            data-url="{% url 'clientes:excluir_cliente' cliente.id_cliente %}"
+                                            title="Excluir">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>         
+                                    
+                                    
+                                </td>
+                            </tr>   
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">Nenhum cliente cadastrado.</td>
+                            </tr>
+                        {% endfor %}                         
+                    </tbody>
+                </table>
+            </div>               
+        </div>     
+    </div>
+    {% block java_scripts %}
+        <!-- MODAL DE EXCLUSÃO -->
+        <div class="modal fade" id="modalExcluirCliente" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmar Exclusão</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="mensagemExclusao"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Não, cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnConfirmarExcluir">Sim, excluir</button>             
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}

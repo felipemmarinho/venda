@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
                                                     
-    const modalExcluir = document.getElementById("modalExcluirCliente");
+    const modalExcluir = document.getElementById("modalExcluirusuario");
 
     if (modalExcluir) {
 

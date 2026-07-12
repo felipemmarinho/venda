@@ -53,11 +53,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // Modal de Exclusão
     // -------------------------
 
-   const modal_Excluir = document.getElementById("modalExcluirCliente");
+   const modal_Excluir_cliente = document.getElementById("modalExcluirCliente");
 
-    if (modal_Excluir) {
+    if (modal_Excluir_cliente) {
 
-        modal_Excluir.addEventListener("show.bs.modal", function (event) {
+        modal_Excluir_cliente.addEventListener("show.bs.modal", function (event) {
 
             const botao_cliente = event.relatedTarget;
 

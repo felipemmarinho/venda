@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     'core',
     'usuarios',
     'clientes',
+    'fabricantes',
+    'produtos',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -122,3 +124,7 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR/'static'
 ]
+
+# Configuração para uploads de arquivos
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

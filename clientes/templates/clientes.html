@@ -158,7 +158,6 @@
                         <tr>
                             <th>Código</th>
                             <th>Nome</th>
-                            <th>Usuário</th>
                             <th>CPF</th>
                             <th>Telefone</th>
                             <th class="text-center">Ações</th>
@@ -168,8 +167,7 @@
                         {% for cliente in clientes %}
                             <tr>
                                 <td>{{ cliente.id_cliente }}</td>
-                                <td>{{ cliente.nome }}</td>
-                                <td>{{ cliente.user_name }}</td>
+                                <td>{{ cliente.nome }}</td>                                
                                 <td>{{ cliente.cpf }}</td>
                                 <td>{{ cliente.telefone }}</td>
                                 <td class="text-center">                                                                        

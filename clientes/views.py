@@ -12,6 +12,7 @@ def excluir_cliente(request, cliente_id):
     except Clientes.DoesNotExist:
         pass
     return redirect("clientes:cliente")
+
 def cliente(request):
     form = ClientesForm()
     lista_clientes = Clientes.objects.all()
@@ -63,7 +64,7 @@ def alterar_cliente(request, cliente_id):
         cliente.bairro = request.POST.get('bairro')
         cliente.municipio = request.POST.get('municipio')
         cliente.email = request.POST.get('email')
-        cliente.user_name = request.POST.get('user_name')
+        
 
         sexo = request.POST.get('sexo')
         if sexo:
