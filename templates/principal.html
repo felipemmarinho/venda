@@ -38,7 +38,7 @@
                         </a>
 
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="clientes.html">Clientes</a></li>
+                            <li><a class="dropdown-item" href="{% url 'clientes:cliente' %}">Clientes</a></li>
                             <li><a class="dropdown-item" href="{% url 'usuarios:usuario' %}">Usuário</a></li>
                             <li><a class="dropdown-item" href="Produtos.html">Produto</a></li>
                             <li><a class="dropdown-item" href="fabricante.html">Fabricante</a></li>
@@ -115,7 +115,7 @@
                 <div class="card card-dashboard shadow">
                     <div class="card-body text-center">
                         <i class="bi bi-people-fill icon-card text-primary"></i>
-                        <h3>1.250</h3>
+                        <h3>{{ total_clientes }}</h3>
                         <p>Clientes</p>
                     </div>
                 </div>

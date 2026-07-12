@@ -74,7 +74,6 @@ def login_view(request):
 def gravar_usuario(request):
 
     if request.method == 'POST':
-
         form = UsuarioForm(request.POST)
 
         print("É válido?", form.is_valid())

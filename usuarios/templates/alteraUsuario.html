@@ -4,7 +4,7 @@
     <div class="col-md-10">
         <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
         <div class="painel-cadastro" id="id_cadastro">
-            <h3 class="titulo"><i class="bi bi-people-fill"></i> Cadastro de usuário do sistema</h3>
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Alteração de usuário do sistema</h3>
             <form method="post" action="{% url 'usuarios:alterar_usuario' usuario.id_usuario %}">
                 {% csrf_token %}    
                 <div class="row">
@@ -23,9 +23,9 @@
                             <span class="input-group-text"><i class="bi bi-gender-ambiguous"></i></span>
                             <select class="form-control" name="sexo">                                
                                 <option value="">Selecione</option>
-                                <option value="1" {% if usuario.sexo == "1" %}selected{% endif %}>Masculino</option>
-                                <option value="2" {% if usuario.sexo == "2" %}selected{% endif %}>Feminino</option>
-                                <option value="3" {% if usuario.sexo == "3" %}selected{% endif %}>Outro</option>
+                                <option value="1" {% if usuario.sexo == 1 %}selected{% endif %}>Masculino</option>
+                                <option value="2" {% if usuario.sexo == 2 %}selected{% endif %}>Feminino</option>
+                                <option value="3" {% if usuario.sexo == 3 %}selected{% endif %}>Outro</option>
                             </select>
                         </div>
                     </div>
@@ -106,13 +106,13 @@
                         <label class="form-label">UF</label>
                         <select class="form-select" name="uf">
                             <option value="">Selecione</option>
-                            <option value="1" {% if usuario.uf == "1" %}selected{% endif %}>BA</option>
-                            <option value="2" {% if usuario.uf == "2" %}selected{% endif %}>ES</option>
-                            <option value="3" {% if usuario.uf == "3" %}selected{% endif %}>MG</option>
-                            <option value="4" {% if usuario.uf == "4" %}selected{% endif %}>PR</option>
-                            <option value="5" {% if usuario.uf == "5" %}selected{% endif %}>RJ</option>
-                            <option value="6" {% if usuario.uf == "6" %}selected{% endif %}>RS</option>
-                            <option value="7" {% if usuario.uf == "7" %}selected{% endif %}>SP</option>
+                            <option value="1" {% if usuario.uf == 1 %}selected{% endif %}>BA</option>
+                            <option value="2" {% if usuario.uf == 2 %}selected{% endif %}>ES</option>
+                            <option value="3" {% if usuario.uf == 3 %}selected{% endif %}>MG</option>
+                            <option value="4" {% if usuario.uf == 4 %}selected{% endif %}>PR</option>
+                            <option value="5" {% if usuario.uf == 5 %}selected{% endif %}>RJ</option>
+                            <option value="6" {% if usuario.uf == 6 %}selected{% endif %}>RS</option>
+                            <option value="7" {% if usuario.uf == 7 %}selected{% endif %}>SP</option>
                         </select>
                     </div>                  
                     <!-- Email -->
@@ -127,9 +127,9 @@
                     <div class="col-md-3 mb-3">
                         <label class="form-label fw-bold">Status</label>
                         <div class="btn-group w-100" role="group">
-                            <input type="radio" class="btn-check" name="status" id="ativo" value="1" {% if usuario.status == "1" %}checked{% endif %}>
+                            <input type="radio" class="btn-check" name="status" id="ativo" value="1" {% if usuario.status == 1 %}checked{% endif %}>
                             <label class="btn btn-outline-success" for="ativo"><i class="bi bi-check-circle-fill"></i> Ativo</label>
-                            <input type="radio" class="btn-check" name="status" id="inativo" value="2" {% if usuario.status == "2" %}checked{% endif %}>
+                            <input type="radio" class="btn-check" name="status" id="inativo" value="2" {% if usuario.status == 2 %}checked{% endif %}>
                             <label class="btn btn-outline-danger" for="inativo"><i class="bi bi-x-circle-fill"></i> Inativo</label>
                         </div>
                     </div>

@@ -1,0 +1,168 @@
+{% extends 'base_template.html' %}
+
+{% block campos %} 
+    <div class="col-md-10">
+        <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
+        <div class="painel-cadastro" id="id_cadastro">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Altera dados do Clientes</h3>
+            <form method="post" action="{% url 'clientes:alterar_cliente' cliente.id_cliente %}">
+                {% csrf_token %}    
+                <div class="row">
+                    <!-- Nome -->
+                    <div class="col-md-10 mb-3">
+                        <label class="form-label">Nome</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input type="text" class="form-control" name="nome" value="{{ cliente.nome }}">
+                        </div>
+                    </div>
+                    <!-- Sexo -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Sexo</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-gender-ambiguous"></i></span>
+                            <select class="form-control" name="sexo">
+                                <option value="">Selecione</option>
+                                <option value="1" {% if cliente.sexo == 1 %}selected{% endif %}>Masculino</option>
+                                <option value="2" {% if cliente.sexo == 2 %}selected{% endif %}>Feminino</option>
+                                <option value="3" {% if cliente.sexo == 3 %}selected{% endif %}>Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- CPF -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">CPF</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-card-checklist"></i></span>
+                            <input type="text" class="form-control" name="cpf" placeholder="99999999999" value="{{ cliente.cpf }}">
+                        </div>
+                    </div>
+                    <!-- Telefone -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Telefone</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="tel" class="form-control" name="telefone" placeholder="(99) 99999-9999" value="{{ cliente.telefone }}">
+                        </div>
+                    </div>
+                    <!-- Data de Nascimento -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Data de Nascimento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar-fill"></i></span>
+                            <input type="date" class="form-control" name="data_nascimento" value="{{ cliente.data_nascimento }}">
+                        </div>
+                    </div>  
+                    <!-- CEP -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">CEP</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi-envelope"></i></span>
+                            <input type="text" class="form-control" name="cep"  value="{{ cliente.cep }}" >
+                        </div>
+                    </div>
+                    <!-- Endereço -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Endereço</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                            <input type="text" class="form-control" name="logradouro" value="{{ cliente.logradouro }}">
+                        </div>
+                    </div>
+                    <!-- Número -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Número</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                            <input type="text" class="form-control" name="numero" value="{{ cliente.numero }}">
+                        </div>
+                    </div>
+                    <!-- Complemento -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Complemento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-house-door-fill"></i></span>
+                            <input type="text" class="form-control" name="complemento" value="{{ cliente.complemento }}">
+                        </div>
+                    </div>
+                    <!-- Bairro -->
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">Bairro</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-signpost-fill"></i></span>
+                            <input type="text" class="form-control" name="bairro" value="{{ cliente.bairro }}">
+                        </div>
+                    </div>
+                    <!-- Cidade -->
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">Cidade</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-building"></i></span>
+                            <input type="text" class="form-control" name="municipio" value="{{ cliente.municipio }}">
+                        </div>
+                    </div>
+                    <!-- UF -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">UF</label>
+                        <select class="form-select" name="uf">
+                            <option value="">Selecione</option>
+                            <option value="1" {% if cliente.uf == 1 %}selected{% endif %}>BA</option>
+                            <option value="2" {% if cliente.uf == 2 %}selected{% endif %}>ES</option>
+                            <option value="3" {% if cliente.uf == 3 %}selected{% endif %}>MG</option>
+                            <option value="4" {% if cliente.uf == 4 %}selected{% endif %}>PR</option>
+                            <option value="5" {% if cliente.uf == 5 %}selected{% endif %}>RJ</option>
+                            <option value="6" {% if cliente.uf == 6 %}selected{% endif %}>RS</option>
+                            <option value="7" {% if cliente.uf == 7 %}selected{% endif %}>SP</option>
+                        </select>
+                    </div>                  
+                    <!-- Email -->
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">E-mail</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="text" class="form-control" name="email" value="{{ cliente.email }}">
+                        </div>
+                    </div>
+                    <!-- Status -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <div class="btn-group w-100" role="group">
+                             <input type="radio" class="btn-check" name="status" id="ativo" value="1" {% if cliente.status == 1 %}checked{% endif %}>
+                            <label class="btn btn-outline-success" for="ativo"><i class="bi bi-check-circle-fill"></i> Ativo</label>
+                            <input type="radio" class="btn-check" name="status" id="inativo" value="2" {% if cliente.status == 2 %}checked{% endif %}>
+                            <label class="btn btn-outline-danger" for="inativo"><i class="bi bi-x-circle-fill"></i> Inativo</label>
+                        </div>
+                    </div>                    
+                </div>              
+                <div class="row mt-4">
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btn-gravar"> 
+                            <i class="bi bi-floppy"></i> Gravar Dados
+                        </button>
+                    </div>
+                </div>
+            </form> 
+        </div>      
+         
+    </div>
+    {% block java_scripts %}
+        <!-- MODAL DE EXCLUSÃO -->
+        <div class="modal fade" id="modalExcluirCliente" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmar Exclusão</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="mensagemExclusao"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Não, cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnConfirmarExcluir">Sim, excluir</button>             
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}

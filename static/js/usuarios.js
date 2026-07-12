@@ -81,6 +81,35 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+                                                    
+    const modalExcluir = document.getElementById("modalExcluirCliente");
+
+    if (modalExcluir) {
+
+        modalExcluir.addEventListener("show.bs.modal", function (event) {
+
+            const botao = event.relatedTarget;
+
+            const nome = botao.getAttribute("data-nome");
+            const url = botao.getAttribute("data-url");
+
+            const mensagem = document.getElementById("mensagemExclusao");
+            const btnExcluir = document.getElementById("btnConfirmarExcluir");
+
+            if (mensagem) {
+                mensagem.innerHTML =
+                    "Deseja realmente excluir o cliente <strong>" +
+                    nome +
+                    "</strong>?";
+            }
+
+            if (btnExcluir) {
+                btnExcluir.setAttribute("data-url", url);
+            }
+
+        });
+
+    }
 
 
     // -------------------------

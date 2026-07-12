@@ -34,7 +34,7 @@
                         <label class="form-label">CPF</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-card-checklist"></i></span>
-                            <input type="text" class="form-control" name="cpf">
+                            <input type="text" class="form-control" name="cpf" placeholder="99999999999">
                         </div>
                     </div>
                     <!-- Telefone -->
@@ -42,7 +42,7 @@
                         <label class="form-label">Telefone</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
-                            <input type="tel" class="form-control" name="telefone">
+                            <input type="tel" class="form-control" name="telefone" placeholder="(99) 99999-9999">
                         </div>
                     </div>
                     <!-- Data de Nascimento -->
@@ -190,15 +190,13 @@
                                     <button class="btn btn-danger btn-sm" 
                                             data-bs-toggle="modal" 
                                             data-bs-target="#modalExcluirUsuario"
-                                            data-nome="{{ usuario.nome }}" 
+                                            data-nome="{{usuario.nome}}" 
                                             data-url="{% url 'usuarios:excluir_usuario' usuario.id_usuario %}"
                                             title="Excluir">
                                         <i class="bi bi-trash-fill"></i>
                                     </button>
                                    
-                                    <!-- <button class="btn btn-warning btn-sm" title="Trocar Senha">
-                                        <i class="bi bi-key-fill"></i>
-                                    </button> -->
+                                    
 
                                     <button class="btn btn-warning btn-sm"
                                         onclick="window.location.href='{% url 'usuarios:resetar_senha_usuario' usuario.id_usuario %}'"
