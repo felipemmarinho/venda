@@ -1,0 +1,203 @@
+{% extends 'base_template.html' %}
+
+{% block campos %} 
+    <div class="col-md-10">
+        <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
+        <div class="painel-cadastro" id="id_cadastro">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Cadastro de Fabricantes</h3>
+            <form method="post" action="{% url 'fabricantes:gravar_fabricante' %}">
+                {% csrf_token %}    
+                <div class="row">
+                    <!-- Nome -->
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Nome do fabricante</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input type="text" class="form-control" name="nome">
+                        </div>
+                    </div>                    
+                    <!-- CNPJ -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">CPF</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-card-checklist"></i></span>
+                            <input type="text" class="form-control" name="cnpj" placeholder="99999999999999">
+                        </div>
+                    </div>
+                    <!-- Telefone -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Telefone</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="tel" class="form-control" name="telefone" placeholder="(99) 99999-9999">
+                        </div>
+                    </div>                    
+                    <!-- CEP -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">CEP</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi-envelope"></i></span>
+                            <input type="text" class="form-control" name="cep">
+                        </div>
+                    </div>
+                    <!-- Endereço -->
+                    <div class="col-md-7 mb-3">
+                        <label class="form-label">Endereço</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                            <input type="text" class="form-control" name="endereco">
+                        </div>
+                    </div>
+                    <!-- Número -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Número</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                            <input type="text" class="form-control" name="numero">
+                        </div>
+                    </div>
+                    <!-- Complemento -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Complemento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-house-door-fill"></i></span>
+                            <input type="text" class="form-control" name="complemento">
+                        </div>
+                    </div>
+                    <!-- Bairro -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Bairro</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-signpost-fill"></i></span>
+                            <input type="text" class="form-control" name="bairro">
+                        </div>
+                    </div>
+                    <!-- Cidade -->
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">Cidade</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-building"></i></span>
+                            <input type="text" class="form-control" name="cidade">
+                        </div>
+                    </div>
+                    <!-- UF -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">UF</label>
+                        <select class="form-select" name="estado">
+                            <option value="">Selecione</option>
+                            <option value='1'>BA</option>
+                            <option value='2'>ES</option>
+                            <option value='3'>MG</option>
+                            <option value='4'>PR</option>
+                            <option value='5'>RJ</option>
+                            <option value='6'>RS</option>
+                            <option value='7'>SP</option>
+                        </select>
+                    </div>                  
+                    <!-- Email -->
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label">E-mail</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="text" class="form-control" name="email">
+                        </div>
+                    </div>
+                    <!-- Status -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="status" id="ativo" value= '1' checked>
+                            <label class="btn btn-outline-success" for="ativo"><i class="bi bi-check-circle-fill"></i> Ativo</label>
+                            <input type="radio" class="btn-check" name="status" id="inativo" value="2">
+                            <label class="btn btn-outline-danger" for="inativo"><i class="bi bi-x-circle-fill"></i> Inativo</label>
+                        </div>
+                    </div>                    
+                </div>              
+                <div class="row mt-4">
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btn-gravar"> 
+                            <i class="bi bi-floppy"></i> Gravar Dados
+                        </button>
+                    </div>
+                </div>
+            </form> 
+        </div>
+
+        <!-- PAINEL DE PROCURA / TABELA -->
+        <div id="id_procura" class="d-none">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Procurar Fabricantes cadastrados</h3> 
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="Digite um nome de fabricante">
+                <button class="btn btn-primary" type="button"><i class="bi bi-search"></i></button> 
+                <button class="btn btn-secondary" type="button" id="id_retornar">
+                    <i class="bi bi-arrow-counterclockwise"></i> Retornar
+                </button> 
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>CNPJ</th> 
+                            <th>E-mail</th>                           
+                            <th>Telefone</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for fabricante in fabricantes %}
+                            <tr>
+                                <td>{{ fabricante.id_fabricante }}</td>
+                                <td>{{ fabricante.nome }}</td>
+                                <td>{{ fabricante.cnpj }}</td>
+                                <td>{{ fabricante.email }}</td>
+                                <td>{{ fabricante.telefone }}</td>
+                                <td class="text-center">                                                                        
+                                    <a href="{% url 'fabricantes:alterar_fabricante' fabricante.id_fabricante %}" class="btn btn-primary btn-sm" title="Editar">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <button class="btn btn-danger btn-sm" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalExcluirfabricante"
+                                            data-nome="{{fabricante.nome}}" 
+                                            data-url="{% url 'fabricantes:excluir_fabricante' fabricante.id_fabricante %}"
+                                            title="Excluir">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>         
+                                    
+                                    
+                                </td>
+                            </tr>   
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">Nenhum cliente cadastrado.</td>
+                            </tr>
+                        {% endfor %}                         
+                    </tbody>
+                </table>
+            </div>               
+        </div>     
+    </div>
+    {% block java_scripts %}
+        <!-- MODAL DE EXCLUSÃO -->
+        <div class="modal fade" id="modalExcluirfabricante" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmar Exclusão</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="mensagemExclusao"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Não, cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnConfirmarExcluir">Sim, excluir</button>             
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}

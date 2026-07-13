@@ -1,0 +1,142 @@
+{% extends 'base_template.html' %}
+
+{% block campos %} 
+    <div class="col-md-10">
+        <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
+        <div class="painel-cadastro" id="id_cadastro">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Cadastro de Produtos</h3>
+            <form method="post" action="{% url 'produtos:alterar_produto' produto.id_produto %}" enctype="multipart/form-data">
+                {% csrf_token %}    
+                <div class="row">
+                    <!-- Primeira coluna -->
+                    <!-- Nome -->
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Nome do produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input type="text" class="form-control" name="nome_produto" value="{{produto.nome_produto}}">
+                        </div>
+                    </div>
+                    <!-- Preco de venda -->
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Preço de venda</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i></i></span>
+                            <input type="text" class="form-control" name="preco_venda" value="{{produto.preco_venda}}">
+                        </div>
+                    </div>
+                    <!-- Preço de compra -->
+                     <div class="col-md-2 mb-3">
+                        <label class="form-label">Preço de Compra</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i></span>
+                            <input type="text" class="form-control" name="preco_compra" value="{{produto.preco_compra}}">
+                        </div>
+                    </div>
+                    <!-- segunda coluna -->
+
+                     <!-- Cor do produto -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Cor</label>
+                        <select class="form-select" name="cor_produto">
+                            <option value="">Selecione</option>                            
+                            <option value="1"{% if produto.cor_produto == 1 % } selected {% endif % }>Azul {}</option>
+                            <option value="2"{% if produto.cor_produto == 2 % } selected {% endif % }>vermelho</option>
+                            <option value="3"{% if produto.cor_produto == 3 % } selected {% endif % }>verde</option>
+                            <option value="4"{% if produto.cor_produto == 4 % } selected {% endif % }>amarelo</option>
+                            <option value="5"{% if produto.cor_produto == 5 % } selected {% endif % }>branco</option>
+                            <option value="6"{% if produto.cor_produto == 6 % } selected {% endif % }>preto</option>
+                            <option value="7"{% if produto.cor_produto == 7 % } selected {% endif % }>marrom</option> 
+                        </select>
+                    </div>
+                    <!-- data de fabricação -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Data de Fabricação</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar-fill"></i></span>
+                            <input type="date" class="form-control" name="dt_fabricacao" value="{{produto.dt_fabricacao|date:'Y-m-d'}}">
+                        </div>
+                    </div> 
+                    <!-- Fabricante -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Fabricante</label>
+                        <select class="form-select" name="fabricante">
+                            <option value="">Selecione</option>
+                            {% for fabricante in fabricantes %}
+                                <option value="{{ fabricante.id_fabricante }}"
+                                    {% if produto.fabricante.id_fabricante == fabricante.id_fabricante %}selected{% endif %}>
+                                    {{ fabricante.nome }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Imagem do produto -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Imagem do Produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-image-fill"></i>
+                            </span>
+                            <input type="file" class="form-control" name="imagem_produto" id="imagem_produto" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Descrição do Produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-card-text"></i>
+                            </span>
+                            <textarea
+                                class="form-control"                                      
+                                name="descricao_produto"
+                                id="descricao_produto"
+                                rows="6"
+                                placeholder="Digite a descrição do produto">{{ produto.descrcao_produto }}</textarea>>
+                            </textarea>
+                        </div>
+                    </div>
+                                                        
+                </div>              
+                <div class="row mt-4">
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btn-gravar"> 
+                            <i class="bi bi-floppy"></i> Gravar Dados
+                        </button>
+                    </div>
+                </div>
+            </form> 
+        </div>
+
+        <!-- PAINEL DE PROCURA / TABELA -->
+        <div id="id_procura" class="d-none">
+            <h3 class="titulo"><i class="bi bi-people-fill"></i> Procurar Clientes cadastrados</h3> 
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="Digite um nome de cliente">
+                <button class="btn btn-primary" type="button"><i class="bi bi-search"></i></button> 
+                <button class="btn btn-secondary" type="button" id="id_retornar">
+                    <i class="bi bi-arrow-counterclockwise"></i> Retornar
+                </button> 
+            </div>                    
+        </div>     
+    </div>
+    {% block java_scripts %}
+        <!-- MODAL DE EXCLUSÃO -->
+        <div class="modal fade" id="modalExcluirCliente" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmar Exclusão</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="mensagemExclusao"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Não, cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btnConfirmarExcluir">Sim, excluir</button>             
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}
