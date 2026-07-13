@@ -1,45 +1,106 @@
-// função que deixa invisível os botões incluir,alterar,excluir,localizar,imprimir,retornar
-function modoEdicao() {
-
-    document.getElementById('btn-gravar').classList.remove('d-none');
-    document.getElementById('btn-cancelar').classList.remove('d-none');
-
-    document.getElementById('btn-incluir').classList.add('d-none');    
-    document.getElementById('btn-localizar').classList.add('d-none');
-    document.getElementById('btn-imprimir').classList.add('d-none');
-    document.getElementById('btn-retornar').classList.add('d-none');
-};
-
-// função que deixa invisível os botões gravar e cancelar
-function modoGravacao() {
-
-    document.getElementById('btn-gravar').classList.add('d-none');
-    document.getElementById('btn-cancelar').classList.add('d-none');
-
-    document.getElementById('btn-incluir').classList.remove('d-none');
-    
-    document.getElementById('btn-localizar').classList.remove('d-none');
-    document.getElementById('btn-imprimir').classList.remove('d-none');
-    document.getElementById('btn-retornar').classList.remove('d-none');
-};
 
 
+function mostraCadastro() {
 
-function mostraCadastro(){
-    document.getElementById('id_cadastro').classList.remove('d-none');
-    document.getElementById('id_procura').classList.add('d-none');
-};
+    const cadastro = document.getElementById("id_cadastro");
+    const procura = document.getElementById("id_procura");
 
-function mostraProcura(){
-    document.getElementById('id_procura').classList.remove('d-none');    
-    document.getElementById('id_cadastro').classList.add('d-none');
-};
+    if (cadastro) cadastro.classList.remove("d-none");
+    if (procura) procura.classList.add("d-none");
 
-document.getElementById('btn-incluir').addEventListener('click', modoEdicao);
-document.getElementById('btn-cancelar').addEventListener('click', modoGravacao);
-document.getElementById('btn-gravar').addEventListener('click', modoGravacao);
-document.getElementById('btn-localizar').addEventListener('click', mostraProcura);
-document.getElementById('id_retornar').addEventListener('click', mostraCadastro);
+}
+
+function mostraProcura() {
+
+    const cadastro = document.getElementById("id_cadastro");
+    const procura = document.getElementById("id_procura");
+
+    if (procura) procura.classList.remove("d-none");
+    if (cadastro) cadastro.classList.add("d-none");
+
+}
 
 
+// ===============================
+// EVENTOS DA PÁGINA
+// ===============================
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    // -------------------------
+    // Botão Localizar
+    // -------------------------
+
+    const btnLocalizar = document.getElementById("btn-localizar");
+
+    if (btnLocalizar) {
+        btnLocalizar.addEventListener("click", mostraProcura);
+    }
+
+
+    // -------------------------
+    // Botão Retornar
+    // -------------------------
+
+    const btnRetornar = document.getElementById("id_retornar");
+
+    if (btnRetornar) {
+        btnRetornar.addEventListener("click", mostraCadastro);
+    }
+
+
+    // -------------------------
+    // Modal de Exclusão
+    // -------------------------
+
+   const modal_Excluir_produto = document.getElementById("modalExcluirproduto");
+
+    if (modal_Excluir_produto) {
+
+        modal_Excluir_produto.addEventListener("show.bs.modal", function (event) {
+
+            const botao_produto = event.relatedTarget;
+
+            const nome = botao_produto.getAttribute("data-nome");
+            const url = botao_produto.getAttribute("data-url");
+
+            const mensagem_produto = document.getElementById("mensagemExclusao");
+            const btnExcluir_produto = document.getElementById("btnConfirmarExcluir");
+
+            if (mensagem_produto) {
+                mensagem_produto.innerHTML =
+                    "Deseja realmente excluir o cliente <strong>" +
+                    nome +
+                    "</strong>?";
+            }
+
+            if (btnExcluir_cliente) {
+                btnExcluir_produto.setAttribute("data-url", url);
+            }
+
+        });
+
+    }
+
+
+    // -------------------------
+    // Confirmar Exclusão
+    // -------------------------
+
+    const btnConfirmarExcluir_cliente = document.getElementById("btnConfirmarExcluir");
+
+    if (btnConfirmarExcluir_cliente) {
+
+        btnConfirmarExcluir_cliente.addEventListener("click", function () {
+
+            const url = this.getAttribute("data-url");
+
+            if (url) {
+                window.location.href = url;
+            }
+
+        });
+
+    }
+
+});

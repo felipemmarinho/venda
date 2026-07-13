@@ -45,9 +45,11 @@ class Produtos(models.Model):
        blank=True,
        verbose_name='Data de fabricação do produto',
     )
-    descrcao_produto = models.CharField(
+    descricao_produto = models.CharField(
         max_length=500,
         verbose_name='descrição do produto',
+        null=True,
+        blank=True,
     )
     imagem_produto = models.ImageField(   
         upload_to='produto/',  # cria subpasta dentro de media/
@@ -66,4 +68,4 @@ class Produtos(models.Model):
     class Meta:
         db_table = 'produtoss'  # força o nome da tabela
     def __str__(self):
-        return self.nome
+        return self.nome_produto

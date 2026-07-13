@@ -5,7 +5,7 @@
         <!-- PAINEL DE CADASTRO (TODOS OS CAMPOS RESTAURADOS) -->
         <div class="painel-cadastro" id="id_cadastro">
             <h3 class="titulo"><i class="bi bi-people-fill"></i> Cadastro de Produtos</h3>
-            <form method="post" action="#" enctype="multipart/form-data">
+            <form method="post" action="{% url 'produtos:gravar_produto' %}" enctype="multipart/form-data">
                 {% csrf_token %}    
                 <div class="row">
                     <!-- Primeira coluna -->
@@ -39,9 +39,7 @@
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Cor</label>
                         <select class="form-select" name="cor_produto">
-                            <option value="">Selecione</option>
-                            {% for fabricante in fabricantes %}
-                            {% endfor %}
+                            <option value="">Selecione</option>                            
                             <option value="1">Azul</option>
                             <option value="2">vermelho</option>
                             <option value="3">verde</option>
@@ -51,6 +49,7 @@
                             <option value="7">marrom</option> 
                         </select>
                     </div>
+                    <!-- data de fabricação -->
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Data de Fabricação</label>
                         <div class="input-group">
@@ -58,19 +57,17 @@
                             <input type="date" class="form-control" name="dt_fabricacao">
                         </div>
                     </div> 
+                    <!-- Fabricante -->
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Fabricante</label>
                         <select class="form-select" name="fabricante">
                             <option value="">Selecione</option>
-                            <option value="1">Azul</option>
-                            <option value="2">vermelho</option>
-                            <option value="3">verde</option>
-                            <option value="4">amarelo</option>
-                            <option value="5">branco</option>
-                            <option value="6">preto</option>
-                            <option value="7">marrom</option> 
+                            {% for fabricante in fabricantes %}
+                                <option value="{{fabricante.id_fabricante}}">{{fabricante.nome}}</option>
+                            {% endfor %}                            
                         </select>
                     </div> 
+                    <!-- Imagem do produto -->
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Imagem do Produto</label>
                         <div class="input-group">
@@ -78,6 +75,20 @@
                                 <i class="bi bi-image-fill"></i>
                             </span>
                             <input type="file" class="form-control" name="imagem_produto" id="imagem_produto" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Descrição do Produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-card-text"></i>
+                            </span>
+                            <textarea
+                                class="form-control"                                      
+                                name="descricao_produto"
+                                id="descricao_produto"
+                                rows="6"
+                                placeholder="Digite a descrição do produto"></textarea>
                         </div>
                     </div>
                                                         
@@ -111,6 +122,7 @@
                             <th>Nome</th>
                             <th>Preço de venda</th>
                             <th>Preço de compra</th>
+                            <td>Imagem do produto</td>
                             <th class="text-center">Ações</th>
                         </tr>
                     </thead>
@@ -119,17 +131,23 @@
                             <tr>
                                 <td>{{ produto.id_produto }}</td>
                                 <td>{{ produto.nome_produto }}</td>                                
-                                <td>{{ produtos.preco_venda }}</td>
-                                <td>{{ Produto.preco_compra }}</td>
-                                <td class="text-center">                                                                        
-                                    <a href="#" class="btn btn-primary btn-sm" title="Editar">
+                                <td>{{ produto.preco_venda }}</td>
+                                <td>{{ produto.preco_compra }}</td>
+                                <td>{% if produto.imagem_produto %}
+                                        <img src="{{ produto.imagem_produto.url }}" width="80" height="80" alt="Miniatura">
+                                    {% else %}
+                                        Sem imagem
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">                              
+                                    <a href="{% url 'produtos:alterar_produto' produto.id_produto %}"" class="btn btn-primary btn-sm" title="Editar">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     <button class="btn btn-danger btn-sm" 
                                             data-bs-toggle="modal" 
                                             data-bs-target="#modalExcluirCliente"
                                             data-nome="{{cliente.nome}}" 
-                                            data-url="{% url 'clientes:excluir_cliente' cliente.id_cliente %}"
+                                            data-url="#"
                                             title="Excluir">
                                         <i class="bi bi-trash-fill"></i>
                                     </button>         
